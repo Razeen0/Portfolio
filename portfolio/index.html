@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohamed Razeen | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset & Global */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: linear-gradient(135deg, #0f1c2a, #1a2a3d);
+      color: #e0e0e0;
+      line-height: 1.7;
+      overflow-y: scroll;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      background: rgba(15, 28, 42, 0.95);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      padding: 1.2rem 3rem;
+      display: flex;
+      justify-content: center;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    nav .nav-list { list-style: none; display: flex; gap: 3rem; }
+    nav .nav-list a {
+      color: #00E0FF; text-decoration: none; font-weight: 600; font-size: 1.3rem;
+      position: relative; transition: color 0.3s, transform 0.3s;
+    }
+    nav .nav-list a::after {
+      content: ''; position: absolute; width: 0; height: 3px; bottom: -6px; left: 0;
+      background-color: #00E0FF; transition: width 0.3s;
+    }
+    nav .nav-list a:hover::after { width: 100%; }
+
+    /* Sections & Header */
+    section {
+      padding: 10rem 2rem;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    section.visible, header.visible { opacity: 1; transform: translateY(0); }
+    .content-container { max-width: 1100px; margin: auto; padding: 1rem; }
+    h2 { font-size: 3.2rem; margin-bottom: 1.5rem; color: #00E0FF; position: relative; }
+    h2::after {
+      content: ''; display: block; width: 100px; height: 3px;
+      background: linear-gradient(90deg, #00E0FF, #0072ff); margin: 12px auto 0; border-radius: 2px;
+    }
+    p { font-size: 1.25rem; max-width: 900px; margin: 0.8rem auto; color: #d0d0d0; }
+
+    /* Header */
+    header {
+        padding: 15rem 2rem 5rem;
+        display: flex; flex-direction: column;
+        justify-content: center; align-items: center;
+        text-align: center;
+        opacity: 0; transform: translateY(40px);
+        transition: opacity 1s ease, transform 1s ease;
+    }
+    header h1 { font-size: 4rem; color: #00E0FF; }
+    header h2 { font-size: 2.2rem; margin: 1rem 0; color: #ffffff; }
+    header p { font-size: 1.5rem; color: #c0c0c0; margin-bottom: 2rem; }
+    header .btn {
+      padding: 1.1rem 3rem; border-radius: 35px;
+      background: linear-gradient(90deg, #00E0FF, #0072ff); color: #fff;
+      font-weight: 700; font-size: 1.2rem; text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    header .btn:hover { transform: translateY(-4px); box-shadow: 0 6px 25px rgba(0,224,255,0.5); }
+
+    /* Skills */
+    .skills-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 2rem; }
+    .skills-list span {
+      background: rgba(255, 255, 255, 0.12); padding: 1rem 2.2rem; border-radius: 35px;
+      font-size: 1.15rem; transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+      border: 1px solid rgba(0, 224, 255, 0.3);
+    }
+    .skills-list span:hover { transform: scale(1.1); background: linear-gradient(90deg,#00E0FF22,#0072FF22); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+
+    /* Projects & Certificates */
+    .projects-container, .certificates-container {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem; margin-top: 2rem;
+    }
+    .project-card, .certificate-card {
+      background: rgba(255,255,255,0.1); padding: 2.2rem; border-radius: 18px;
+      border: 1px solid rgba(0,224,255,0.25);
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+    .project-card:hover, .certificate-card:hover { transform: translateY(-10px); background: linear-gradient(145deg,#00E0FF22,#0072FF22); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    .project-card h3, .certificate-card h3 { color: #00E0FF; margin-bottom: 0.7rem; font-size: 1.6rem; }
+    .project-card p, .certificate-card p { font-size: 1.2rem; }
+
+    /* Contact */
+    .contact form { display: flex; flex-direction: column; gap: 1.2rem; max-width: 650px; margin: auto; }
+    .contact input, .contact textarea {
+      padding: 1.2rem; border-radius: 12px; border: none; font-size: 1.15rem;
+      background: rgba(255,255,255,0.15); color: #fff; transition: border-color 0.3s;
+    }
+    .contact input:focus, .contact textarea:focus { outline: none; border-color: #00E0FF; }
+    .contact button {
+      padding: 1.2rem 2.5rem; border: none; border-radius: 35px;
+      font-weight: 700; font-size: 1.15rem; background: linear-gradient(90deg,#00E0FF,#0072ff);
+      color: #fff; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .contact button:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,224,255,0.5); }
+    .contact-info { margin-top: 2rem; }
+    .contact-info a { color: #00E0FF; margin: 0 1rem; font-size: 1.15rem; text-decoration: none; }
+    .contact-info a:hover { color: #fff; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul class="nav-list">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <h1>Mohamed Razeen</h1>
+    <h2>B.Sc. Computer Science – Cyber Security</h2>
+    <p>Full-stack Developer & Cybersecurity Enthusiast</p>
+    <a href="#" class="btn">Download Resume</a>
+  </header>
+
+  <section id="about" class="about">
+    <div class="content-container">
+      <h2>About Me</h2>
+      <p>
+        I am a passionate B.Sc. Computer Science student specializing in **full-stack development** and **cybersecurity**. My expertise lies in building clean, scalable web applications using modern technologies such as HTML, CSS, JavaScript, Python, Django, and ReactJS. I ensure secure coding practices and actively participate in Capture-the-Flag (CTF) challenges and bug bounty programs. My goal is to secure an entry-level cybersecurity role where I can apply my skills, contribute to innovative projects, and continuously learn cutting-edge technologies.
+      </p>
+    </div>
+  </section>
+
+  <section id="skills" class="skills">
+    <div class="content-container">
+      <h2>Skills</h2>
+      <div class="skills-list">
+        <span>HTML</span><span>CSS</span><span>Tailwind CSS</span><span>JavaScript</span>
+        <span>Python</span><span>Django</span><span>ReactJS</span><span>MongoDB</span>
+        <span>SQL</span><span>PostgreSQL</span><span>AWS</span><span>BurpSuite</span>
+        <span>Wireshark</span><span>Metasploit</span><span>Nmap</span><span>Git</span>
+        <span>Figma</span><span>Canva</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="projects">
+    <div class="content-container">
+      <h2>Projects</h2>
+      <div class="projects-container">
+        <div class="project-card">
+          <h3>College Fest Website</h3>
+          <p>A dynamic website built with **Django**, **HTML**, and **CSS** for event management. Handles registrations, schedules, and live updates.</p>
+        </div>
+        <div class="project-card">
+          <h3>Bug Bounty Toolkit</h3>
+          <p>An automated toolkit for ethical hacking using **Python**. Includes reconnaissance scripts and vulnerability scanning automation.</p>
+        </div>
+        <div class="project-card">
+          <h3>Interactive Quiz App</h3>
+          <p>A web-based quiz app with dynamic scoring, timer, and multiple questions using vanilla **JavaScript**.</p>
+        </div>
+        <div class="project-card">
+          <h3>Portfolio Website</h3>
+          <p>A professional portfolio built with **HTML** and **CSS** showcasing my skills, projects, and certifications.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certificates" class="certificates">
+    <div class="content-container">
+      <h2>Certificates</h2>
+      <div class="certificates-container">
+        <div class="certificate-card">
+          <h3>Certified Ethical Hacker (CEH)</h3>
+          <p>Globally recognized certification demonstrating expertise in ethical hacking and cybersecurity.</p>
+        </div>
+        <div class="certificate-card">
+          <h3>CompTIA Security+</h3>
+          <p>Core principles of security, network defense, and risk management.</p>
+        </div>
+        <div class="certificate-card">
+          <h3>Web Development Bootcamp</h3>
+          <p>Full-stack bootcamp covering ReactJS, Node.js, and MongoDB with a focus on secure development.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="content-container">
+      <h2>Contact Me</h2>
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+      <div class="contact-info">
+        <p>Email: <a href="mailto:mohdrazeen885@gmail.com">mohdrazeen885@gmail.com</a></p>
+        <p>
+          <a href="https://github.com/Razeen0?tab=repositories" target="_blank">GitHub</a> |
+          <a href="https://www.linkedin.com/in/mohamed-razeen-b34220318/" target="_blank">LinkedIn</a> |
+          <a href="https://bugcrowd.com/h/razeee" target="_blank">Bugcrowd</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Fade-in on scroll
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
+      }, { threshold: 0.3 });
+      document.querySelectorAll('section, header').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>

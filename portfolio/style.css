@@ -1,0 +1,219 @@
+/* RESET & GLOBAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* Offset for fixed header */
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background: #0a0a0a;
+  color: #fff;
+  line-height: 1.6;
+  overflow-x: hidden;
+  opacity: 0; /* For fade-in effect on load */
+  transition: opacity 1s ease-in-out;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #111;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+
+  /* Smooth background change */
+  transition: background-color 0.4s ease;
+}
+
+.header:hover {
+  background-color: #1d1d1d; /* Slightly lighter when hovered */
+}
+
+.logo {
+  color: #9d4edd;
+  font-weight: bold;
+  font-size: 1.4rem;
+}
+
+.nav a {
+  margin: 0 1.2rem;
+  color: #ccc;
+  text-decoration: none;
+  font-size: 1.07rem;
+  transition: color 0.3s ease; /* smooth link color */
+}
+
+.nav a:hover {
+  color: #ffffff; /* Link text goes white on hover */
+}
+
+
+/* SECTION — Larger height for bigger boxes */
+.section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 80px);
+  padding: 4rem 1.5rem; /* increased padding for more spacious layout */
+}
+
+/* CARD — Bigger, taller, more content space */
+.card {
+  background: #1a1a1a;
+  padding: 3.5rem 3rem; /* increased padding inside box */
+  border-radius: 24px;
+  width: 100%;
+  max-width: 1350px; /* slightly wider */
+  box-shadow: 0 0 30px rgba(255,255,255,0.06);
+  transition: transform 0.3s, box-shadow 0.3s;
+  opacity: 0;
+  transform: translateY(40px);
+}
+.card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 45px rgba(157, 78, 221, 0.12);
+}
+
+.card h1, .card h2 {
+  margin-bottom: 1.4rem;
+  color: #fff;
+  font-size: 2.7rem; /* slightly bigger headings */
+}
+.card p, .card ul, .card blockquote {
+  font-size: 1.22rem; /* slightly bigger content text */
+}
+.highlight { color: #9d4edd; }
+
+/* PROJECTS */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 2rem;
+}
+.project-card {
+  background: #151515;
+  padding: 1.6rem;
+  border-radius: 14px;
+  transition: 0.3s;
+  min-height: 180px; /* bigger card */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.project-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 0 32px rgba(157,78,221,0.15);
+}
+.project-card h3 { 
+  color: #9d4edd; 
+  margin-bottom: 0.6rem; 
+  font-size: 1.3rem;
+}
+.project-card p { 
+  color: #ccc; 
+  font-size: 1.05rem; 
+}
+
+/* SKILLS — uniform large icons with labels under */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 2rem;
+  text-align: center;
+  margin-top: 2rem;
+}
+.skill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.skill img {
+  width: 85px;    
+  height: 85px;   
+  object-fit: contain;
+  margin-bottom: 0.8rem;
+}
+.skill span {
+  font-size: 1.12rem;
+  color: #ccc;
+  margin-top: 5px;
+}
+
+/* CERTIFICATES */
+.certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+.certificate-card {
+  background: #181818;
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  transition: 0.3s;
+  text-decoration: none;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.certificate-card img {
+  width: 80%;
+  max-width: 180px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+.certificate-card span {
+  color: #ccc;
+  font-size: 1.12rem;
+  margin-top: 0.6rem;
+}
+.certificate-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 28px rgba(157,78,221,0.15);
+}
+
+/* FORM */
+form input, form textarea, form button {
+  width: 100%;
+  margin: 0.8rem 0;
+  padding: 1.1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+}
+form input, form textarea {
+  background: #131313;
+  color: #fff;
+}
+form button {
+  background: #9d4edd;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+form button:hover { background: #7b2cbf; }
+
+/* FOOTER */
+.footer {
+  background: #111;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 1rem;
+  color: #bbb;
+}
