@@ -10,6 +10,7 @@ import Glitch from './components/Glitch';
 import Experience from './components/Experience';
 import Services from './components/Services';
 import Contact from './components/Contact';
+
 import Footer from './components/Footer';
 
 function App() {

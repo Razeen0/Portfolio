@@ -146,7 +146,7 @@ export default function Hero() {
       </div>
 
       {/* Foreground Content */}
-      <div className="relative z-10 text-center pointer-events-none flex flex-col items-center">
+      <div className="relative z-10 text-center flex flex-col items-center" style={{ pointerEvents: 'none' }}>
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
@@ -162,6 +162,7 @@ export default function Hero() {
           <span className="word inline-block">MOHAMED</span>
           <span className="word inline-block">RAZEEN</span>
         </h1>
+
       </div>
     </section>
   );

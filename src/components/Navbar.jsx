@@ -48,7 +48,7 @@ export default function Navbar() {
             MR<span className="text-neutral-500">.</span>
           </div>
 
-          <div className="hidden md:flex gap-8">
+          <div className="hidden md:flex gap-8 items-center">
             {['About', 'Skills', 'Projects', 'Experience'].map((item) => (
               <a
                 key={item}
@@ -63,6 +63,21 @@ export default function Navbar() {
                 <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-white transition-all duration-300 group-hover:w-full"></span>
               </a>
             ))}
+
+            {/* Resume link */}
+            <a
+              href="/razeen_resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-xs uppercase tracking-widest text-neutral-400 hover:text-white transition-all duration-300 relative group preserve-3d"
+              style={{
+                transform: `rotateX(${(mousePosRef.current.y - 0.5) * 20}deg) rotateY(${(mousePosRef.current.x - 0.5) * 20}deg)`,
+                transition: 'transform 0.3s ease'
+              }}
+            >
+              Resume ↗
+              <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-white transition-all duration-300 group-hover:w-full"></span>
+            </a>
           </div>
 
           <a
