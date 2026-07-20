@@ -64,32 +64,28 @@ export default function Navbar() {
               </a>
             ))}
 
-            {/* Resume link */}
-            <a
-              href="/razeen_resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-xs uppercase tracking-widest text-neutral-400 hover:text-white transition-all duration-300 relative group preserve-3d"
-              style={{
-                transform: `rotateX(${(mousePosRef.current.y - 0.5) * 20}deg) rotateY(${(mousePosRef.current.x - 0.5) * 20}deg)`,
-                transition: 'transform 0.3s ease'
-              }}
-            >
-              Resume ↗
-              <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-white transition-all duration-300 group-hover:w-full"></span>
-            </a>
+
           </div>
 
-          <a
-            href="#contact"
-            className="font-mono text-xs font-bold uppercase tracking-widest text-black bg-white px-6 py-2 hover:bg-neutral-300 transition-all duration-300 flex items-center gap-2"
-            style={{
-              transform: `rotateX(${(mousePosRef.current.y - 0.5) * 10}deg) rotateY(${(mousePosRef.current.x - 0.5) * 10}deg)`,
-              transition: 'transform 0.3s ease'
-            }}
-          >
-            GET IN TOUCH ↗
-          </a>
+          <div className="flex items-center gap-3">
+            {/* Resume outlined button */}
+            <a
+              href="/razeen_resume.pdf"
+              download="Mohamed_Razeen_Resume.pdf"
+              className="group relative font-mono text-xs font-bold uppercase tracking-widest text-white border border-white/40 px-6 py-2 overflow-hidden flex items-center gap-2 hover:border-white transition-colors duration-300"
+            >
+              <span className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-400 ease-[cubic-bezier(0.7,0,0.3,1)] z-0" />
+              <span className="relative z-10 group-hover:text-black transition-colors duration-300">↓ Resume</span>
+            </a>
+
+            {/* GET IN TOUCH solid button */}
+            <a
+              href="#contact"
+              className="font-mono text-xs font-bold uppercase tracking-widest text-black bg-white px-6 py-2 hover:bg-neutral-300 transition-all duration-300 flex items-center gap-2"
+            >
+              GET IN TOUCH ↗
+            </a>
+          </div>
 
         </div>
       </nav>
