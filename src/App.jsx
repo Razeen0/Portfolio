@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import Preloader from './components/Preloader';
 import Cursor from './components/Cursor';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -14,25 +15,36 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 function App() {
-  return (
-    <div className="bg-black min-h-screen text-white font-sans selection:bg-white selection:text-black">
-      <Cursor />
-      <Navbar />
-      
-      <main>
-        <Hero />
-        <Marquee />
-        <About />
-        <Skills />
-        <Projects />
-        <Glitch />
-        <Experience />
-        <Services />
-        <Contact />
-      </main>
+  const [loaded, setLoaded] = useState(false);
 
-      <Footer />
-    </div>
+  return (
+    <>
+      <Preloader onComplete={() => setLoaded(true)} />
+      <div
+        className="bg-black min-h-screen text-white font-sans selection:bg-white selection:text-black"
+        style={{
+          visibility: loaded ? 'visible' : 'hidden',
+          overflow: loaded ? undefined : 'hidden',
+        }}
+      >
+        <Cursor />
+        <Navbar />
+
+        <main>
+          <Hero />
+          <Marquee />
+          <About />
+          <Skills />
+          <Projects />
+          <Glitch />
+          <Experience />
+          <Services />
+          <Contact />
+        </main>
+
+        <Footer />
+      </div>
+    </>
   );
 }
 
