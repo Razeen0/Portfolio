@@ -32,12 +32,12 @@ const projects = [
   },
   {
     id: 4,
-    title: "This Portfolio",
-    description: "Premium black-and-white developer portfolio with fluid animations, custom cursor, and a fully responsive layout — built to impress.",
-    tech: ["React", "Vite", "Framer Motion", "Tailwind CSS", "Three.js"],
-    details: "Designed and built from scratch with a focus on micro-interactions and premium aesthetics. Features staggered reveal animations, a custom magnetic cursor, 3D wireframe shapes, a letter-wave hero section, and optimised Lighthouse scores. Deployed as a static site via Vite.",
-    github: "https://github.com/Razeen0",
-    live: "https://razeen.dev"
+    title: "Gym Fee Tracker Pro",
+    description: "Enterprise-grade Gym Membership Management System with real-time dashboards, role-based access, and a full payment audit trail.",
+    tech: ["Django 5", "React 19", "PostgreSQL", "TypeScript", "Docker", "JWT", "Recharts"],
+    details: "Full-stack gym management platform built with Django REST Framework + SimpleJWT and React 19 + Vite. Features member lifecycle management (add/edit/suspend/activate), auto-generated member IDs and receipt numbers, monthly fee tracking with paid/pending/overdue states, payment history export to CSV/Excel, and a real-time analytics dashboard with revenue charts and membership growth graphs. Secured with JWT refresh token rotation and granular RBAC (Admin, Owner, Receptionist). Fully containerised with Docker Compose and Nginx reverse proxy.",
+    github: "https://github.com/Razeen0/gym-fees-tracker",
+    live: "#"
   }
 ];
 
