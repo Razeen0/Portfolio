@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import Preloader from './components/Preloader';
 import Cursor from './components/Cursor';
 import Navbar from './components/Navbar';
@@ -16,10 +16,11 @@ import Footer from './components/Footer';
 
 function App() {
   const [loaded, setLoaded] = useState(false);
+  const handleComplete = useCallback(() => setLoaded(true), []);
 
   return (
     <>
-      <Preloader onComplete={() => setLoaded(true)} />
+      <Preloader onComplete={handleComplete} />
       <div
         className="bg-black min-h-screen text-white font-sans selection:bg-white selection:text-black"
         style={{
