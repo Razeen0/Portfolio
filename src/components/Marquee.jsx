@@ -7,14 +7,12 @@ const row1 = [
 
 const row2 = [
   { name: "React",       slug: "react",       hex: "61DAFB" },
-  { name: "Node.js",     slug: "nodedotjs",   hex: "5FA04E" },
   { name: "Django",      slug: "django",      hex: "092E20" },
   { name: "MongoDB",     slug: "mongodb",     hex: "47A248" },
   { name: "PostgreSQL",  slug: "postgresql",  hex: "4169E1" },
   { name: "Docker",      slug: "docker",      hex: "2496ED" },
   { name: "Linux",       slug: "linux",       hex: "000000" },
   { name: "Python",      slug: "python",      hex: "3776AB" },
-  { name: "TypeScript",  slug: "typescript",  hex: "3178C6" },
 ];
 
 const GAP = 64; // px

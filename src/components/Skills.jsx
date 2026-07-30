@@ -3,9 +3,6 @@ import { motion } from 'framer-motion';
 
 const skills = [
   { name: "React",          slug: "react",          color: "#61DAFB" },
-  { name: "TypeScript",     slug: "typescript",     color: "#3178C6" },
-  { name: "Tailwind",       slug: "tailwindcss",    color: "#06B6D4" },
-  { name: "Node.js",        slug: "nodedotjs",      color: "#5FA04E" },
   { name: "Python",         slug: "python",         color: "#3776AB" },
   { name: "Django",         slug: "django",         color: "#092E20" },
   { name: "PostgreSQL",     slug: "postgresql",     color: "#4169E1" },
